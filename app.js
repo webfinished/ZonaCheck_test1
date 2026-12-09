@@ -280,13 +280,25 @@
     paintProvinces();
 
     mapSvg.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") {
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        if (hit && hit.classList && hit.classList.contains("prov-path")) {
+          const idx = Number(hit.getAttribute("data-idx"));
+          if (!Number.isNaN(idx)) {
+            lastUserTouch = Date.now();
+            setActiveProvince(idx);
+          }
+        }
+        return;
+      }
       if (!e.target || !e.target.classList || !e.target.classList.contains("prov-path")) {
         lastUserTouch = Date.now();
         setActiveProvince(-1);
       }
     });
 
-    mapSvg.addEventListener("pointerleave", () => {
+    mapSvg.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
       lastUserTouch = Date.now();
       setActiveProvince(-1);
     });
