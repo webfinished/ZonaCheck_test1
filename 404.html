@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página no encontrada — ZonaCheck</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" id="themeColorMeta" content="#F7FAF8" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get("theme");
+      var t = p || localStorage.getItem("zc_web_theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ZonaCheck, ir a portada">
+        <img src="assets/images/logo-icon.webp" alt="" width="34" height="34" class="brand-mark" />
+        <span class="brand-wordmark" translate="no">Zona<span>Check</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="index.html">Ir al inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="notfound-main">
+    <div class="container">
+      <div class="notfound-card">
+        <span class="notfound-code">Error 404</span>
+        <h1>Esta página no existe en el mapa.</h1>
+        <p>
+          La dirección que has abierto no está disponible o ha cambiado de ubicación. Puedes volver a la portada de ZonaCheck para consultar la app y sus fuentes oficiales.
+        </p>
+        <div class="notfound-actions">
+          <a class="btn btn-primary btn-lg" href="index.html">Volver a portada</a>
+          <a class="btn btn-secondary btn-lg" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">Descargar en Google Play</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

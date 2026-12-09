@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZonaCheck — Datos oficiales de España en tu móvil</title>
+  <meta name="description" content="Explora y compara seguridad, vivienda, población y servicios de todas las comunidades, provincias y municipios de España con datos públicos oficiales. Gratis y sin anuncios." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" id="themeColorMeta" content="#F7FAF8" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="ZonaCheck — Datos oficiales de España en tu móvil" />
+  <meta property="og:description" content="Mapa interactivo, ránkings, comparador y evolución histórica de los 8.220 municipios y 52 provincias de España con fuentes públicas oficiales." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ZonaCheck — Datos oficiales de España en tu móvil" />
+  <meta name="twitter:description" content="Seguridad, vivienda, población y servicios de los 8.220 municipios y 52 provincias de España con datos oficiales." />
+  <meta name="twitter:image" content="assets/images/og-cover.png" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="preload" as="font" href="assets/fonts/PlusJakartaSans-Regular.ttf" type="font/ttf" crossorigin />
+  <link rel="preload" as="font" href="assets/fonts/PlusJakartaSans-ExtraBold.ttf" type="font/ttf" crossorigin />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MobileApplication",
+          "name": "ZonaCheck",
+          "operatingSystem": "Android",
+          "applicationCategory": "ReferenceApplication",
+          "inLanguage": "es",
+          "description": "Exploración cartográfica y análisis comparativo de indicadores socio-territoriales de España (seguridad, vivienda, población y servicios) con fuentes públicas oficiales.",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=es.zonacheck.app",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Desarrollador independiente de ZonaCheck",
+            "email": "zonachecksoporte@gmail.com"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "name": "ZonaCheck",
+          "inLanguage": "es",
+          "description": "Web oficial de la aplicación ZonaCheck sobre estadísticas territoriales de España."
+        }
+      ]
+    }
+  </script>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get("theme");
+      var t = p || localStorage.getItem("zc_web_theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="ZonaCheck, ir al inicio">
+        <img src="assets/images/logo-icon.webp" alt="" width="34" height="34" class="brand-mark" />
+        <span class="brand-wordmark" translate="no">Zona<span>Check</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#que-mide" data-nav="que-mide">Qué es ZonaCheck</a>
+        <a href="#aplicacion" data-nav="aplicacion">Explora la plataforma</a>
+        <a href="#fuentes" data-nav="fuentes">Fuentes y método</a>
+        <a href="#sobre-nosotros" data-nav="sobre-nosotros">Sobre nosotros</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambiar a modo oscuro" title="Cambiar aspecto">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
+          Descargar app
+        </a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#que-mide">Qué es ZonaCheck</a>
+        <a href="#aplicacion">Explora la plataforma</a>
+        <a href="#fuentes">Fuentes y metodología</a>
+        <a href="#sobre-nosotros">Sobre nosotros</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- PORTADA -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-edition">Balance actualizado · Edición 2025-2026</p>
+          <h1 id="hero-title">España, medida con datos oficiales.</h1>
+          <p class="hero-lead">
+            Seguridad, vivienda, población y servicios de cada comunidad, provincia y municipio en una sola app. Gratis y sin anuncios.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg btn-with-icon" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
+              <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M3.55 2.38A1.15 1.15 0 0 0 3.2 3.2v17.6c0 .33.13.62.35.82l9.72-9.62L3.55 2.38zm.72-.7l9.66 9.65 2.75-2.75-11.24-6.48c-.44-.25-.86-.42-1.17-.42zm13.11 7.31l-2.97 2.97 2.97 2.97 3.16-1.82c.78-.45.78-1.85 0-2.3l-3.16-1.82zm-3.45 3.63l-9.66 9.65c.31 0 .73-.17 1.17-.42l11.24-6.48-2.75-2.75z"></path>
+              </svg>
+              <span>Descargar en Google Play</span>
+            </a>
+            <a class="btn btn-secondary btn-lg hero-secondary-cta" href="#aplicacion">
+              Ver cómo es la app
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="assets/images/phone-mapa.webp"
+            width="600"
+            height="1199"
+            fetchpriority="high"
+            class="hero-phone"
+            alt="Captura real de ZonaCheck mostrando el mapa interactivo de las provincias de España coloreadas por criminalidad"
+          />
+        </div>
+
+        <dl class="hero-facts" aria-label="Resumen de ZonaCheck">
+          <div>
+            <dt>Municipios</dt>
+            <dd>8.220</dd>
+          </div>
+          <div>
+            <dt>Provincias y CCAA</dt>
+            <dd>52 y 19</dd>
+          </div>
+          <div>
+            <dt>Fuentes estatales</dt>
+            <dd>6 portales</dd>
+          </div>
+          <div>
+            <dt>Acceso</dt>
+            <dd>Gratis, sin anuncios</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- QUÉ MIDE + UN EJEMPLO REAL COMO GANCHO -->
+    <section class="section section-alt" id="que-mide" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="pillars-title">Cuatro dimensiones para entender cualquier zona antes de decidir</h2>
+            <p class="section-desc">
+              Cada territorio combina indicadores públicos oficiales organizados en cuatro bloques homogéneos, listos para consultar o comparar en segundos desde el teléfono.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-item">
+            <div class="pillar-icon is-seguridad" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Seguridad</h3>
+            <p>Criminalidad total, homicidios, delitos contra la libertad sexual, robos patrimoniales y tráfico de drogas según el Ministerio del Interior.</p>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon is-vivienda" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <path d="M9 22V12h6v10"></path>
+              </svg>
+            </div>
+            <h3>Vivienda</h3>
+            <p>Precio tasado de compraventa por metro cuadrado, alquiler mensual medio del índice SERPAVI y allanamientos registrados.</p>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon is-poblacion" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3>Población</h3>
+            <p>Habitantes empadronados, evolución demográfica, porcentaje de población extranjera por origen y natalidad oficial del INE.</p>
+          </article>
+
+          <article class="pillar-item">
+            <div class="pillar-icon is-servicios" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c4.97 0 9-4.03 9-9V7l-9-5-9 5v6c0 4.97 4.03 9 9 9Z"></path>
+                <path d="M9 12h6M12 9v6"></path>
+              </svg>
+            </div>
+            <h3>Servicios</h3>
+            <p>Dotación de hospitales por cada 100.000 habitantes, aeropuertos comerciales y calidad de la red ferroviaria y alta velocidad.</p>
+          </article>
+        </div>
+
+        <!-- Bloque de ejemplo real sin tarjetas anidadas -->
+        <div class="teaser-band" aria-labelledby="teaser-title">
+          <div class="teaser-copy">
+            <h3 id="teaser-title">Un vistazo a lo que responde la app: España en los últimos 5 años</h3>
+            <p>
+              Las cuatro curvas comparten la misma escala porcentual desde su año base (0&nbsp;% a +48&nbsp;%) con un punto por cada año oficial. Para consultar tu comunidad, provincia o municipio, abre el mapa en ZonaCheck.
+            </p>
+            <a class="btn btn-primary btn-sm teaser-cta" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
+              Consultar mi municipio en la app
+            </a>
+          </div>
+
+          <div class="teaser-stats" aria-label="Resumen oficial de evolución de España en 5 años">
+            <div class="stat-tile is-seguridad">
+              <div class="stat-top">
+                <span class="stat-label">Seguridad (2020–2025)</span>
+                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14 15 5M9 5h6v6"></path>
+                </svg>
+              </div>
+              <strong class="stat-value is-red">+35,2 %</strong>
+              <span class="stat-sub">De 37,2 a 50,3 delitos / 1.000 hab.</span>
+              <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de seguridad de 2020 a 2025: +35,2 por ciento">
+                <line x1="10" y1="50.2" x2="210" y2="50.2" class="chart-base" />
+                <line x1="10" y1="28.2" x2="210" y2="28.2" class="chart-guide" />
+                <path d="M14.0 50.2 L52.4 40.6 L90.8 22.6 L129.2 17.1 L167.6 18.9 L206.0 19.3 L206.0 50.2 L14.0 50.2 Z" class="chart-area" />
+                <path d="M14.0 50.2 L52.4 40.6 L90.8 22.6 L129.2 17.1 L167.6 18.9 L206.0 19.3" class="chart-line" />
+                <circle cx="14.0" cy="50.2" r="3.2" class="chart-dot" />
+                <circle cx="52.4" cy="40.6" r="3.2" class="chart-dot" />
+                <circle cx="90.8" cy="22.6" r="3.2" class="chart-dot" />
+                <circle cx="129.2" cy="17.1" r="3.2" class="chart-dot" />
+                <circle cx="167.6" cy="18.9" r="3.2" class="chart-dot" />
+                <circle cx="206.0" cy="19.3" r="3.8" class="chart-dot is-end" />
+              </svg>
+              <div class="chart-years" aria-hidden="true"><span>2020</span><span>2025</span></div>
+            </div>
+
+            <div class="stat-tile is-vivienda">
+              <div class="stat-top">
+                <span class="stat-label">Compra vivienda (2021–2026)</span>
+                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14 15 5M9 5h6v6"></path>
+                </svg>
+              </div>
+              <strong class="stat-value is-amber">+42,8 %</strong>
+              <span class="stat-sub">De 1.649 a 2.355 €/m² (MIVAU)</span>
+              <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de precio de compra de 2021 a 2026: +42,8 por ciento">
+                <line x1="10" y1="50.2" x2="210" y2="50.2" class="chart-base" />
+                <line x1="10" y1="28.2" x2="210" y2="28.2" class="chart-guide" />
+                <path d="M14.0 50.2 L52.4 45.4 L90.8 42.6 L129.2 37.1 L167.6 26.5 L206.0 12.6 L206.0 50.2 L14.0 50.2 Z" class="chart-area" />
+                <path d="M14.0 50.2 L52.4 45.4 L90.8 42.6 L129.2 37.1 L167.6 26.5 L206.0 12.6" class="chart-line" />
+                <circle cx="14.0" cy="50.2" r="3.2" class="chart-dot" />
+                <circle cx="52.4" cy="45.4" r="3.2" class="chart-dot" />
+                <circle cx="90.8" cy="42.6" r="3.2" class="chart-dot" />
+                <circle cx="129.2" cy="37.1" r="3.2" class="chart-dot" />
+                <circle cx="167.6" cy="26.5" r="3.2" class="chart-dot" />
+                <circle cx="206.0" cy="12.6" r="3.8" class="chart-dot is-end" />
+              </svg>
+              <div class="chart-years" aria-hidden="true"><span>2021</span><span>2026</span></div>
+            </div>
+
+            <div class="stat-tile is-poblacion">
+              <div class="stat-top">
+                <span class="stat-label">Población (2020–2025)</span>
+                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14 15 5M9 5h6v6"></path>
+                </svg>
+              </div>
+              <strong class="stat-value is-blue">+3,5 %</strong>
+              <span class="stat-sub">De 47,45&nbsp;M a 49,12&nbsp;M hab. (INE)</span>
+              <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de población de 2020 a 2025: +3,5 por ciento">
+                <line x1="10" y1="50.2" x2="210" y2="50.2" class="chart-base" />
+                <line x1="10" y1="28.2" x2="210" y2="28.2" class="chart-guide" />
+                <path d="M14.0 50.2 L52.4 50.3 L90.8 50.2 L129.2 49.1 L167.6 48.1 L206.0 47.1 L206.0 50.2 L14.0 50.2 Z" class="chart-area" />
+                <path d="M14.0 50.2 L52.4 50.3 L90.8 50.2 L129.2 49.1 L167.6 48.1 L206.0 47.1" class="chart-line" />
+                <circle cx="14.0" cy="50.2" r="3.2" class="chart-dot" />
+                <circle cx="52.4" cy="50.3" r="3.2" class="chart-dot" />
+                <circle cx="90.8" cy="50.2" r="3.2" class="chart-dot" />
+                <circle cx="129.2" cy="49.1" r="3.2" class="chart-dot" />
+                <circle cx="167.6" cy="48.1" r="3.2" class="chart-dot" />
+                <circle cx="206.0" cy="47.1" r="3.8" class="chart-dot is-end" />
+              </svg>
+              <div class="chart-years" aria-hidden="true"><span>2020</span><span>2025</span></div>
+            </div>
+
+            <div class="stat-tile is-vivienda">
+              <div class="stat-top">
+                <span class="stat-label">Alquiler medio (2019–2024)</span>
+                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 14 15 5M9 5h6v6"></path>
+                </svg>
+              </div>
+              <strong class="stat-value is-amber">+20,4 %</strong>
+              <span class="stat-sub">De 518 a 624 €/mes (SERPAVI)</span>
+              <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de alquiler medio de 2019 a 2024: +20,4 por ciento">
+                <line x1="10" y1="50.2" x2="210" y2="50.2" class="chart-base" />
+                <line x1="10" y1="28.2" x2="210" y2="28.2" class="chart-guide" />
+                <path d="M14.0 50.2 L52.4 48.2 L90.8 45.9 L129.2 41.9 L167.6 38.1 L206.0 32.3 L206.0 50.2 L14.0 50.2 Z" class="chart-area" />
+                <path d="M14.0 50.2 L52.4 48.2 L90.8 45.9 L129.2 41.9 L167.6 38.1 L206.0 32.3" class="chart-line" />
+                <circle cx="14.0" cy="50.2" r="3.2" class="chart-dot" />
+                <circle cx="52.4" cy="48.2" r="3.2" class="chart-dot" />
+                <circle cx="90.8" cy="45.9" r="3.2" class="chart-dot" />
+                <circle cx="129.2" cy="41.9" r="3.2" class="chart-dot" />
+                <circle cx="167.6" cy="38.1" r="3.2" class="chart-dot" />
+                <circle cx="206.0" cy="32.3" r="3.8" class="chart-dot is-end" />
+              </svg>
+              <div class="chart-years" aria-hidden="true"><span>2019</span><span>2024</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA APP POR DENTRO (CAPTURAS REALES LIMPIAS) -->
+    <section class="section" id="aplicacion" aria-labelledby="app-title">
+      <div class="container showcase-grid">
+        <div class="showcase-copy">
+          <h2 id="app-title">Todo el país en tu bolsillo, diseñado para leer rápido</h2>
+          <p class="section-desc">
+            Pulsa cada función para ver cómo se presenta dentro de la aplicación real. Incluye modo claro y oscuro, búsqueda instantánea y guardado local de favoritos.
+          </p>
+
+          <div class="feature-list" role="tablist" aria-label="Pantallas principales de ZonaCheck" aria-orientation="vertical">
+            <button type="button" id="tab-ficha" class="feature-item is-active" role="tab" aria-selected="true" aria-controls="showcasePanel" tabindex="0" data-screen="ficha">
+              <span class="feature-head">
+                <span class="feature-index" aria-hidden="true">1</span>
+                <span class="feature-title">Ficha territorial en un toque</span>
+              </span>
+              <span class="feature-body-wrap">
+                <span class="feature-body">Toca cualquier comunidad, provincia o municipio en el mapa para ver su nota ZonaCheck y sus indicadores clave.</span>
+              </span>
+            </button>
+
+            <button type="button" id="tab-rankings" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="rankings">
+              <span class="feature-head">
+                <span class="feature-index" aria-hidden="true">2</span>
+                <span class="feature-title">Ránkings ordenables por indicador</span>
+              </span>
+              <span class="feature-body-wrap">
+                <span class="feature-body">Ordena territorios de mayor a menor o al revés y contrástalos siempre frente a la media oficial de España.</span>
+              </span>
+            </button>
+
+            <button type="button" id="tab-comparar" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="comparar">
+              <span class="feature-head">
+                <span class="feature-index" aria-hidden="true">3</span>
+                <span class="feature-title">Comparador cara a cara</span>
+              </span>
+              <span class="feature-body-wrap">
+                <span class="feature-body">Pon dos comunidades, provincias o municipios frente a frente en seguridad, vivienda, población y servicios.</span>
+              </span>
+            </button>
+
+            <button type="button" id="tab-evolucion" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="evolucion">
+              <span class="feature-head">
+                <span class="feature-index" aria-hidden="true">4</span>
+                <span class="feature-title">Evolución histórica a 1, 2, 5 y 10 años</span>
+              </span>
+              <span class="feature-body-wrap">
+                <span class="feature-body">Comprueba cuánto ha subido o bajado la vivienda, el alquiler, la criminalidad o la población en cualquier territorio.</span>
+              </span>
+            </button>
+
+            <button type="button" id="tab-favoritos" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="favoritos">
+              <span class="feature-head">
+                <span class="feature-index" aria-hidden="true">5</span>
+                <span class="feature-title">Guarda tus territorios favoritos</span>
+              </span>
+              <span class="feature-body-wrap">
+                <span class="feature-body">Marca comunidades, provincias o municipios y tenlos siempre a mano en tu dispositivo sin crear cuenta.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="phone-stage" id="showcasePanel" role="tabpanel" aria-labelledby="tab-ficha">
+          <div class="phone-stack">
+            <img class="phone-shot is-active" data-shot="ficha" src="assets/images/phone-ficha.webp" width="600" height="1207" alt="Ficha territorial de Valencia dentro del mapa de ZonaCheck con sus indicadores principales" />
+            <img class="phone-shot" data-shot="rankings" src="assets/images/phone-rankings.webp" width="600" height="1207" alt="Pantalla Ránkings de ZonaCheck ordenando las comunidades autónomas por seguridad" loading="lazy" />
+            <img class="phone-shot" data-shot="comparar" src="assets/images/phone-comparar.webp" width="600" height="1207" alt="Pantalla Comparar de ZonaCheck poniendo frente a frente Madrid y Cataluña" loading="lazy" />
+            <img class="phone-shot" data-shot="evolucion" src="assets/images/phone-evolucion.webp" width="600" height="1207" alt="Pantalla Evolución de ZonaCheck mostrando la variación de seguridad, población, compra y alquiler en España" loading="lazy" />
+            <img class="phone-shot" data-shot="favoritos" src="assets/images/phone-favoritos.webp" width="600" height="1207" alt="Pantalla Favoritos de ZonaCheck con territorios guardados en el dispositivo" loading="lazy" />
+          </div>
+
+          <div class="phone-pager" aria-label="Cambiar captura de pantalla">
+            <button type="button" class="pager-btn" id="prevShot" aria-label="Pantalla anterior">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <span class="pager-status" id="pagerStatus" role="status" aria-live="polite">1 / 5 · Ficha territorial</span>
+            <button type="button" class="pager-btn" id="nextShot" aria-label="Siguiente pantalla">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METODOLOGÍA Y FUENTES OFICIALES -->
+    <section class="section section-alt" id="fuentes" aria-labelledby="sources-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="sources-title">Metodología abierta y fuentes públicas contrastables</h2>
+            <p class="section-desc">
+              ZonaCheck no elabora encuestas ni estimaciones propias. Estructura estadísticas públicas oficiales sobre una escala lineal transparente de 1,0 a 10,0 para que cualquier territorio sea comparable bajo las mismas reglas.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <div class="sources-panel">
+            <h3>Organismos oficiales de origen</h3>
+            <ul class="sources-list">
+              <li>
+                <a href="https://www.interior.gob.es/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-copy">
+                    <strong>Ministerio del Interior</strong>
+                    <span>Balances de Criminalidad y Portal Estadístico (SEC)</span>
+                  </span>
+                  <svg class="source-ext" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.mivau.gob.es/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-copy">
+                    <strong>Ministerio de Vivienda (MIVAU)</strong>
+                    <span>Valor Tasado de compraventa y alquiler SERPAVI</span>
+                  </span>
+                  <svg class="source-ext" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.ine.es/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-copy">
+                    <strong>Instituto Nacional de Estadística (INE)</strong>
+                    <span>Padrón Continuo, demografía y natalidad</span>
+                  </span>
+                  <svg class="source-ext" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.sanidad.gob.es/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-copy">
+                    <strong>Ministerio de Sanidad</strong>
+                    <span>Catálogo Nacional de Hospitales y red SIAE</span>
+                  </span>
+                  <svg class="source-ext" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.transportes.gob.es/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-copy">
+                    <strong>Ministerio de Transportes</strong>
+                    <span>Red ferroviaria, alta velocidad y aeropuertos</span>
+                  </span>
+                  <svg class="source-ext" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6"></path>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.ign.es/" target="_blank" rel="noopener noreferrer">
+                  <span class="source-copy">
+                    <strong>Instituto Geográfico Nacional (IGN)</strong>
+                    <span>Delimitaciones administrativas y cartografía base</span>
+                  </span>
+                  <svg class="source-ext" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6"></path>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="method-panel">
+            <h3>Cómo se calculan las notas</h3>
+            <p class="method-intro">
+              La nota global de comunidades y provincias promedia a partes iguales Seguridad, Vivienda y Servicios. Cada indicador aplica anclajes lineales idénticos en todo el país.
+            </p>
+            <div class="table-wrap">
+              <table class="method-table">
+                <thead>
+                  <tr>
+                    <th>Indicador</th>
+                    <th>Nota 10,0</th>
+                    <th>Nota 1,0</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Criminalidad total</td>
+                    <td>&le; 15,0 / 1.000 hab.</td>
+                    <td>&ge; 70,0 / 1.000 hab.</td>
+                  </tr>
+                  <tr>
+                    <td>Compra de vivienda</td>
+                    <td>&le; 800 &euro;/m&sup2;</td>
+                    <td>&ge; 3.200 &euro;/m&sup2;</td>
+                  </tr>
+                  <tr>
+                    <td>Alquiler medio</td>
+                    <td>&le; 350 &euro;/mes</td>
+                    <td>&ge; 950 &euro;/mes</td>
+                  </tr>
+                  <tr>
+                    <td>Hospitales</td>
+                    <td>&ge; 3,0 / 100k hab.</td>
+                    <td>&le; 0,5 / 100k hab.</td>
+                  </tr>
+                  <tr>
+                    <td>Okupación y allanamientos</td>
+                    <td>&le; 5,0 / 100k hab.</td>
+                    <td>&ge; 75,0 / 100k hab.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="scale-summary">
+              <div class="scale-bar" aria-hidden="true"></div>
+              <div class="scale-labels">
+                <span>1,0 · Situación más exigente</span>
+                <span>Escala lineal ZonaCheck</span>
+                <span>10,0 · Máxima valoración</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guarantees-bar" aria-label="Compromisos de privacidad y transparencia">
+          <div class="guarantee-item">
+            <div class="guarantee-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="m17 11 2 2 4-4"></path>
+              </svg>
+            </div>
+            <strong>Sin cuentas ni registro</strong>
+            <p class="guarantee-desc">Abre la aplicación y consulta cualquier municipio desde el primer segundo.</p>
+          </div>
+          <div class="guarantee-item">
+            <div class="guarantee-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <strong>Sin rastreo de ubicación</strong>
+            <p class="guarantee-desc">ZonaCheck nunca solicita permiso de GPS ni registra dónde te encuentras.</p>
+          </div>
+          <div class="guarantee-item">
+            <div class="guarantee-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                <line x1="9" y1="3" x2="9" y2="18"></line>
+                <line x1="15" y1="6" x2="15" y2="21"></line>
+              </svg>
+            </div>
+            <strong>Cartografía local</strong>
+            <p class="guarantee-desc">Los mapas vectoriales viven dentro de la app para responder al instante.</p>
+          </div>
+          <div class="guarantee-item">
+            <div class="guarantee-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m4.93 4.93 14.14 14.14"></path>
+              </svg>
+            </div>
+            <strong>Gratis y sin anuncios</strong>
+            <p class="guarantee-desc">Sin banners, sin compras integradas y sin perfilado comercial.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="section" id="sobre-nosotros" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-copy">
+            <h2 id="about-title">Sobre nosotros</h2>
+            <p>
+              ZonaCheck es una aplicación privada e independiente creada por un desarrollador particular con un objetivo sencillo: reunir en una sola herramienta clara y gratuita los datos territoriales públicos que ya existen dispersos en distintos portales del Estado.
+            </p>
+            <p>
+              Este proyecto no representa, no está afiliado, no está patrocinado ni cuenta con autorización del Gobierno de España, de sus ministerios ni de ninguna administración pública, partido político o empresa inmobiliaria. Todas las cifras proceden de portales oficiales abiertos.
+            </p>
+          </div>
+
+          <div class="about-meta">
+            <div class="about-point">
+              <strong>Uso exclusivamente informativo</strong>
+              <p>ZonaCheck no gestiona trámites oficiales ni sustituye a los canales institucionales.</p>
+            </div>
+            <div class="about-point">
+              <strong>Contacto directo</strong>
+              <p>¿Sugerencias o consultas? Escribe a <a class="inline-link" href="mailto:zonachecksoporte@gmail.com">zonachecksoporte@gmail.com</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE Y DESCARGA -->
+    <section class="section cta-section" aria-labelledby="download-title">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2 id="download-title">Lleva el mapa completo de España en tu móvil</h2>
+            <p>
+              Descubre la nota de tu municipio, revisa su evolución en la última década y compáralo con cualquier otro punto del país en segundos.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-contrast btn-lg btn-with-icon" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
+              <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#4285F4" d="M3.55 2.38A1.15 1.15 0 0 0 3.2 3.2v17.6c0 .33.13.62.35.82l9.72-9.62L3.55 2.38z"></path>
+                <path fill="#34A853" d="M4.27 1.68l9.66 9.65 2.75-2.75-11.24-6.48c-.44-.25-.86-.42-1.17-.42z"></path>
+                <path fill="#FBBC04" d="M17.38 8.99l-2.97 2.97 2.97 2.97 3.16-1.82c.78-.45.78-1.85 0-2.3l-3.16-1.82z"></path>
+                <path fill="#EA4335" d="M13.93 12.62l-9.66 9.65c.31 0 .73-.17 1.17-.42l11.24-6.48-2.75-2.75z"></path>
+              </svg>
+              <span>Descargar para Android</span>
+            </a>
+            <span class="cta-meta">Disponible gratis en Google Play</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio">
+            <img src="assets/images/logo-icon.webp" alt="" width="28" height="28" class="brand-mark" />
+            <span class="brand-wordmark" translate="no">Zona<span>Check</span></span>
+          </a>
+          <span class="footer-copy">ZonaCheck &copy; 2026</span>
+        </div>
+
+        <nav class="footer-columns" aria-label="Enlaces del pie">
+          <div class="footer-col">
+            <a href="#que-mide">Qué es ZonaCheck</a>
+            <a href="#aplicacion">Explora la plataforma</a>
+            <a href="#fuentes">Metodología y fuentes</a>
+            <a href="#sobre-nosotros">Sobre nosotros</a>
+          </div>
+          <div class="footer-col">
+            <a href="aviso-legal.html">Aviso legal</a>
+            <a href="https://litterafilo.github.io/zonacheck-privacy/" target="_blank" rel="noopener noreferrer">Política de privacidad</a>
+            <a href="mailto:zonachecksoporte@gmail.com">zonachecksoporte@gmail.com</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" charset="utf-8"></script>
+</body>
+</html>
