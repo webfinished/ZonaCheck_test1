@@ -60,6 +60,12 @@
     }
   });
 
+  document.addEventListener("click", (e) => {
+    if (!mobileMenu.hidden && !mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
   window.addEventListener(
     "scroll",
     () => {
@@ -265,11 +271,8 @@
       path.setAttribute("fill-rule", "evenodd");
       path.setAttribute("class", "prov-path");
       path.setAttribute("data-idx", String(i));
-      path.addEventListener("pointerenter", () => {
-        lastUserTouch = Date.now();
-        setActiveProvince(i);
-      });
-      path.addEventListener("pointerdown", () => {
+      path.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
         lastUserTouch = Date.now();
         setActiveProvince(i);
       });
@@ -279,15 +282,30 @@
     provincesLayer.appendChild(frag);
     paintProvinces();
 
-    mapSvg.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") {
-        const hit = document.elementFromPoint(e.clientX, e.clientY);
-        if (hit && hit.classList && hit.classList.contains("prov-path")) {
-          const idx = Number(hit.getAttribute("data-idx"));
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchMoved = false;
+
+    mapSvg.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") {
+        if (e.target && e.target.classList && e.target.classList.contains("prov-path")) {
+          const idx = Number(e.target.getAttribute("data-idx"));
           if (!Number.isNaN(idx)) {
             lastUserTouch = Date.now();
             setActiveProvince(idx);
           }
+        }
+        return;
+      }
+      touchStartX = e.clientX;
+      touchStartY = e.clientY;
+      touchMoved = false;
+    });
+
+    mapSvg.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") {
+        if (Math.hypot(e.clientX - touchStartX, e.clientY - touchStartY) > 10) {
+          touchMoved = true;
         }
         return;
       }
@@ -297,23 +315,38 @@
       }
     });
 
+    mapSvg.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "mouse" || touchMoved) return;
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      if (hit && hit.classList && hit.classList.contains("prov-path")) {
+        const idx = Number(hit.getAttribute("data-idx"));
+        if (!Number.isNaN(idx)) {
+          lastUserTouch = Date.now();
+          setActiveProvince(idx);
+        }
+      }
+    });
+
     mapSvg.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "mouse") return;
       lastUserTouch = Date.now();
       setActiveProvince(-1);
     });
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!scrollTour.length || Date.now() - lastUserTouch < 2500) return;
-        const y = window.scrollY;
-        if (y > 420) return;
-        const step = Math.min(scrollTour.length - 1, Math.floor((y / 320) * scrollTour.length));
-        setActiveProvince(scrollTour[step]);
-      },
-      { passive: true }
-    );
+    const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (isFinePointer) {
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollTour.length || Date.now() - lastUserTouch < 2500) return;
+          const y = window.scrollY;
+          if (y > 420) return;
+          const step = Math.min(scrollTour.length - 1, Math.floor((y / 320) * scrollTour.length));
+          setActiveProvince(scrollTour[step]);
+        },
+        { passive: true }
+      );
+    }
 
     themeToggle.addEventListener("click", () => requestAnimationFrame(paintProvinces));
     window.addEventListener("resize", () => updateFloatingCard(activeIdx));
