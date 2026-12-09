@@ -158,4 +158,160 @@
 
   if (prevBtn) prevBtn.addEventListener("click", () => activateScreen(currentIdx - 1));
   if (nextBtn) nextBtn.addEventListener("click", () => activateScreen(currentIdx + 1));
+
+  // ---------- MAPA VECTORIAL INTERACTIVO POR PROVINCIAS (SEGURIDAD) ----------
+  const mapStage = document.getElementById("heroMapStage");
+  const mapSvg = document.getElementById("heroMapSvg");
+  const provincesLayer = document.getElementById("mapProvincesLayer");
+  const mapCard = document.getElementById("mapFloatingCard");
+  const mapCardFlag = document.getElementById("mapCardFlag");
+  const mapCardName = document.getElementById("mapCardName");
+  const mapCardScore = document.getElementById("mapCardScore");
+  const mapCardPrice = document.getElementById("mapCardPrice");
+
+  if (mapStage && mapSvg && provincesLayer && window.ZC_MAP_PROVINCES) {
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const provinces = window.ZC_MAP_PROVINCES;
+    const defaultIdx = Math.max(0, provinces.findIndex((p) => p.id === "28"));
+    const scrollTourIds = ["28", "08", "46", "41", "15", "35"];
+    const scrollTour = scrollTourIds
+      .map((id) => provinces.findIndex((p) => p.id === id))
+      .filter((i) => i >= 0);
+
+    let activeIdx = defaultIdx;
+    let lastUserTouch = 0;
+    const pathEls = [];
+
+    function scoreColor(nota, isDark) {
+      if (nota >= 7.0) return isDark ? "#10CD88" : "#049636";
+      if (nota >= 6.0) return isDark ? "#8EE01E" : "#5CA808";
+      if (nota >= 5.0) return isDark ? "#FFC61C" : "#E07A00";
+      if (nota >= 3.8) return isDark ? "#FF8A2A" : "#EB4C08";
+      return isDark ? "#FF5C5C" : "#DC1C1C";
+    }
+
+    function paintProvinces() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      for (let i = 0; i < provinces.length; i++) {
+        if (pathEls[i]) {
+          pathEls[i].setAttribute("fill", scoreColor(provinces[i].nota, isDark));
+        }
+      }
+    }
+
+    function formatScore(n) {
+      return Number(n).toFixed(1).replace(".", ",") + "/10";
+    }
+
+    function updateFloatingCard(idx) {
+      if (!mapCard) return;
+      if (idx < 0 || !provinces[idx]) {
+        mapCard.classList.add("is-hidden");
+        return;
+      }
+      const item = provinces[idx];
+      mapCard.classList.remove("is-hidden");
+      if (mapCardFlag) {
+        mapCardFlag.src = `assets/flags/provincias/${item.id}.png`;
+      }
+      mapCardName.textContent = item.name;
+      mapCardScore.textContent = formatScore(item.nota);
+      mapCardPrice.textContent = "Seguridad";
+
+      mapCard.classList.remove("is-low", "is-mid", "is-high");
+      if (item.nota < 5.0) {
+        mapCard.classList.add("is-low");
+      } else if (item.nota < 6.5) {
+        mapCard.classList.add("is-mid");
+      } else {
+        mapCard.classList.add("is-high");
+      }
+
+      const stageW = mapStage.clientWidth || 560;
+      const stageH = mapStage.clientHeight || 436;
+      const cardW = mapCard.offsetWidth || 210;
+      const cardH = mapCard.offsetHeight || 38;
+      const rawX = item.cx * stageW;
+      const clampedX = Math.max(cardW / 2 + 8, Math.min(stageW - cardW / 2 - 8, rawX));
+      const rawY = item.cy * stageH;
+      const clampedY = Math.max(cardH + 52, Math.min(stageH - 12, rawY));
+
+      mapCard.style.left = `${clampedX.toFixed(1)}px`;
+      mapCard.style.top = `${clampedY.toFixed(1)}px`;
+    }
+
+    function setActiveProvince(idx) {
+      if (idx >= provinces.length || idx === activeIdx) return;
+      if (activeIdx >= 0 && pathEls[activeIdx]) {
+        pathEls[activeIdx].classList.remove("is-active");
+      }
+      activeIdx = idx;
+      if (activeIdx >= 0 && pathEls[activeIdx]) {
+        const el = pathEls[activeIdx];
+        el.classList.add("is-active");
+        provincesLayer.appendChild(el);
+        mapSvg.classList.add("has-active");
+      } else {
+        mapSvg.classList.remove("has-active");
+      }
+      updateFloatingCard(activeIdx);
+    }
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < provinces.length; i++) {
+      const p = provinces[i];
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", p.d);
+      path.setAttribute("fill-rule", "evenodd");
+      path.setAttribute("class", "prov-path");
+      path.setAttribute("data-idx", String(i));
+      path.addEventListener("pointerenter", () => {
+        lastUserTouch = Date.now();
+        setActiveProvince(i);
+      });
+      path.addEventListener("pointerdown", () => {
+        lastUserTouch = Date.now();
+        setActiveProvince(i);
+      });
+      pathEls.push(path);
+      frag.appendChild(path);
+    }
+    provincesLayer.appendChild(frag);
+    paintProvinces();
+
+    mapSvg.addEventListener("pointermove", (e) => {
+      if (!e.target || !e.target.classList || !e.target.classList.contains("prov-path")) {
+        lastUserTouch = Date.now();
+        setActiveProvince(-1);
+      }
+    });
+
+    mapSvg.addEventListener("pointerleave", () => {
+      lastUserTouch = Date.now();
+      setActiveProvince(-1);
+    });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTour.length || Date.now() - lastUserTouch < 2500) return;
+        const y = window.scrollY;
+        if (y > 420) return;
+        const step = Math.min(scrollTour.length - 1, Math.floor((y / 320) * scrollTour.length));
+        setActiveProvince(scrollTour[step]);
+      },
+      { passive: true }
+    );
+
+    themeToggle.addEventListener("click", () => requestAnimationFrame(paintProvinces));
+    window.addEventListener("resize", () => updateFloatingCard(activeIdx));
+
+    // Highlight Madrid initially
+    if (pathEls[defaultIdx]) {
+      pathEls[defaultIdx].classList.add("is-active");
+      provincesLayer.appendChild(pathEls[defaultIdx]);
+      mapSvg.classList.add("has-active");
+    }
+    updateFloatingCard(activeIdx);
+  }
 })();

@@ -425,12 +425,20 @@ button, a {
 }
 
 .btn-with-icon {
-  padding-inline-start: 19px;
+  padding-inline-start: 14px;
 }
 
 .play-icon {
-  transform: translateX(1px);
   flex-shrink: 0;
+}
+
+.btn-primary .play-icon {
+  width: 16px;
+  height: 16px;
+  padding: 4px;
+  box-sizing: content-box;
+  border-radius: 6px;
+  background: #FFFFFF;
 }
 
 .btn-primary {
@@ -508,11 +516,11 @@ button, a {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   grid-template-areas:
     "copy visual"
     "facts visual";
-  gap: 16px clamp(32px, 5vw, 64px);
+  gap: 16px clamp(28px, 4.5vw, 56px);
   align-items: center;
 }
 
@@ -607,13 +615,157 @@ button, a {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px 0;
+  padding: 6px 0;
 }
 
-.hero-phone {
+.hero-map-stage {
   position: relative;
-  width: min(312px, 100%);
-  filter: var(--shadow-phone);
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1000 / 780;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.hero-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: default;
+}
+
+.canarias-frame {
+  fill: transparent;
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+}
+
+.canarias-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink-muted);
+}
+
+.prov-path {
+  fill-opacity: 0.88;
+  stroke: var(--canvas);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  transition-property: fill-opacity, stroke, stroke-width, transform, filter;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.hero-map-svg.has-active .prov-path:not(.is-active) {
+  fill-opacity: 0.56;
+}
+
+.prov-path.is-active {
+  fill-opacity: 1;
+  stroke: #FFFFFF;
+  stroke-width: 2.3;
+  transform: translateY(-3px);
+  filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.24));
+}
+
+[data-theme="dark"] .prov-path.is-active {
+  stroke: #F8FAFC;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+}
+
+.map-floating-card {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, calc(-100% - 48px));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 16px);
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 1;
+  transition-property: left, top, border-color, opacity, transform;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.map-floating-card.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 40px)) scale(0.96);
+}
+
+[data-theme="dark"] .map-floating-card {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.map-card-flag {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.map-card-name {
+  color: var(--ink);
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-card-sep {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.map-card-score {
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-weight: 800;
+  font-size: 0.78125rem;
+  flex-shrink: 0;
+}
+
+.map-floating-card.is-low .map-card-score {
+  background: var(--cat-seguridad-soft);
+  color: var(--cat-seguridad);
+}
+
+.map-floating-card.is-mid .map-card-score {
+  background: var(--cat-vivienda-soft);
+  color: var(--cat-vivienda);
+}
+
+.map-floating-card.is-high .map-card-score {
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+.map-card-price {
+  color: var(--ink-secondary);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.map-hint {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 /* HERO ENTRANCE CHOREOGRAPHY */
