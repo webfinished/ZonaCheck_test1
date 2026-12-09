@@ -636,7 +636,7 @@ button, a {
 }
 
 .canarias-frame {
-  fill: transparent;
+  fill: none;
   stroke: var(--border-strong);
   stroke-width: 1.25;
 }
@@ -683,7 +683,8 @@ button, a {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  max-width: calc(100% - 16px);
+  width: max-content;
+  max-width: calc(100% - 12px);
   padding: 8px 13px;
   border-radius: 12px;
   background: var(--surface);
@@ -722,8 +723,19 @@ button, a {
 .map-card-name {
   color: var(--ink);
   font-weight: 800;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .map-floating-card {
+    padding: 6px 10px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+  .map-card-score {
+    padding: 2px 6px;
+    font-size: 0.72rem;
+  }
 }
 
 .map-card-sep {

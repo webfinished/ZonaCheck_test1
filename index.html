@@ -63,7 +63,7 @@
       if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -145,8 +145,8 @@
         <div class="hero-visual">
           <div class="hero-map-stage" id="heroMapStage">
             <svg id="heroMapSvg" class="hero-map-svg" viewBox="0 0 1000 760" role="img" aria-label="Mapa interactivo de España por provincias coloreado según la nota oficial de seguridad">
-              <rect x="6" y="584" width="214" height="162" rx="12" class="canarias-frame" />
-              <text x="18" y="604" class="canarias-label">Canarias</text>
+              <rect x="4" y="556" width="268" height="190" rx="12" fill="none" class="canarias-frame" />
+              <text x="16" y="576" class="canarias-label">Canarias</text>
               <g id="mapProvincesLayer"></g>
             </svg>
             <div class="map-floating-card is-low" id="mapFloatingCard" aria-live="polite">
@@ -157,7 +157,7 @@
               <span class="map-card-sep" aria-hidden="true">&middot;</span>
               <span class="map-card-price" id="mapCardPrice">Seguridad</span>
             </div>
-            <p class="map-hint">Nota oficial de seguridad por provincias · Pasa el dedo o el cursor</p>
+            <p class="map-hint">Muestra de nota de seguridad por provincias · Pasa el dedo o el cursor</p>
           </div>
         </div>
 
@@ -714,7 +714,7 @@
     </div>
   </footer>
 
-  <script src="spain-dots.js" charset="utf-8"></script>
-  <script src="app.js" charset="utf-8"></script>
+  <script src="spain-dots.js?v=25" charset="utf-8"></script>
+  <script src="app.js?v=25" charset="utf-8"></script>
 </body>
 </html>
