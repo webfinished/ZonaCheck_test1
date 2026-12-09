@@ -158,4 +158,47 @@
 
   if (prevBtn) prevBtn.addEventListener("click", () => activateScreen(currentIdx - 1));
   if (nextBtn) nextBtn.addEventListener("click", () => activateScreen(currentIdx + 1));
+
+  // ---------- PROFUNDIDAD SUTIL DEL TELÉFONO EN PORTADA ----------
+  const heroVisual = document.querySelector(".hero-visual");
+  const heroPhone = document.querySelector(".hero-phone");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (heroVisual && heroPhone && finePointer && !reducedMotion) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let rafId = null;
+
+    function tick() {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      heroPhone.style.transform = `perspective(1200px) rotateX(${currentY.toFixed(2)}deg) rotateY(${currentX.toFixed(2)}deg)`;
+
+      if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        if (targetX === 0 && targetY === 0) {
+          heroPhone.style.transform = "";
+        }
+        rafId = null;
+      }
+    }
+
+    heroVisual.addEventListener("pointermove", (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      targetX = nx * 5.0;
+      targetY = -ny * 4.0;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+
+    heroVisual.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    });
+  }
 })();

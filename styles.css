@@ -70,6 +70,10 @@
   --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.06);
   --shadow-card-hover: 0 16px 36px rgba(15, 23, 42, 0.09);
   --shadow-phone: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.18));
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 [data-theme="dark"] {
@@ -305,43 +309,43 @@ button, a {
   cursor: pointer;
   transition-property: border-color, color, transform;
   transition-duration: 150ms;
-  transition-timing-function: ease-out;
+  transition-timing-function: var(--ease-out);
 }
 
 .icon-btn:not(:disabled):active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 #themeToggle svg {
   position: absolute;
   transition-property: opacity, transform, filter;
-  transition-duration: 260ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out);
 }
 
 [data-theme="light"] .icon-sun {
   opacity: 0;
-  transform: scale(0.25);
-  filter: blur(4px);
+  transform: scale(0.85) rotate(-18deg);
+  filter: blur(2px);
   pointer-events: none;
 }
 
 [data-theme="light"] .icon-moon {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1) rotate(0deg);
   filter: blur(0);
 }
 
 [data-theme="dark"] .icon-moon {
   opacity: 0;
-  transform: scale(0.25);
-  filter: blur(4px);
+  transform: scale(0.85) rotate(18deg);
+  filter: blur(2px);
   pointer-events: none;
 }
 
 [data-theme="dark"] .icon-sun {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1) rotate(0deg);
   filter: blur(0);
 }
 
@@ -353,6 +357,16 @@ button, a {
   border-top: 1px solid var(--border);
   background: var(--surface);
   overscroll-behavior: contain;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms var(--ease-drawer), transform 220ms var(--ease-drawer);
+}
+
+@starting-style {
+  .mobile-menu:not([hidden]) {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .mobile-menu-inner {
@@ -381,13 +395,13 @@ button, a {
   border: 1px solid transparent;
   cursor: pointer;
   transition-property: background-color, border-color, transform, box-shadow;
-  transition-duration: 150ms;
-  transition-timing-function: ease-out;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
   white-space: nowrap;
 }
 
 .btn:not(:disabled):active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .btn-sm {
@@ -427,7 +441,7 @@ button, a {
   color: #036C28;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .main-nav a:hover {
     color: var(--ink);
   }
@@ -437,13 +451,20 @@ button, a {
   }
   .btn-primary:hover {
     background: var(--brand-solid-hover);
+    transform: translateY(-1px);
   }
   .btn-secondary:hover {
     border-color: var(--ink-muted);
     background: var(--surface-subtle);
+    transform: translateY(-1px);
   }
   .btn-contrast:hover {
     background: #F0FDF4;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.97);
   }
 }
 
@@ -488,7 +509,7 @@ button, a {
 }
 
 .hero-edition {
-  margin: 0 0 12px;
+  margin: 0 0 24px;
   font-size: 0.84375rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -497,17 +518,17 @@ button, a {
 
 .hero-copy h1 {
   margin: 0 0 16px;
-  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-size: clamp(2.4rem, 4.7vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
   color: var(--ink);
   max-width: 12ch;
   text-wrap: balance;
 }
 
 .hero-lead {
-  margin: 0 0 26px;
+  margin: 0 0 10px;
   font-size: clamp(1rem, 1.35vw, 1.125rem);
   line-height: 1.58;
   color: var(--ink-secondary);
@@ -559,6 +580,66 @@ button, a {
   position: relative;
   width: min(312px, 100%);
   filter: var(--shadow-phone);
+}
+
+/* HERO ENTRANCE CHOREOGRAPHY */
+@keyframes heroFade {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0.72;
+    transform: translateY(var(--hero-rise, 10px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPhoneIn {
+  from {
+    opacity: 0.85;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.js-animate .hero-edition {
+  animation: heroFade 320ms var(--ease-out) 65ms both;
+}
+
+.js-animate .hero-copy h1 {
+  --hero-rise: 12px;
+  animation: heroRise 420ms var(--ease-out) 0ms both;
+}
+
+.js-animate .hero-lead {
+  --hero-rise: 9px;
+  animation: heroRise 380ms var(--ease-out) 45ms both;
+}
+
+.js-animate .hero-actions {
+  --hero-rise: 7px;
+  animation: heroRise 360ms var(--ease-out) 85ms both;
+}
+
+.js-animate .hero-facts {
+  --hero-rise: 5px;
+  animation: heroRise 340ms var(--ease-out) 115ms both;
+}
+
+.js-animate .hero-visual {
+  animation: heroPhoneIn 480ms var(--ease-out) 50ms both;
 }
 
 /* SECTIONS */
@@ -698,6 +779,9 @@ button, a {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 16px 18px 14px;
+  transition-property: border-color, box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
 }
 
 .stat-top {
@@ -715,6 +799,18 @@ button, a {
 .stat-trend {
   color: var(--tile-color);
   flex-shrink: 0;
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat-tile:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-soft);
+    transform: translateY(-2px);
+  }
+  .stat-tile:hover .stat-trend {
+    transform: translate(2px, -2px);
+  }
 }
 
 .stat-label {
@@ -850,15 +946,12 @@ button, a {
 }
 
 .feature-index {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   color: var(--ink-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -882,7 +975,7 @@ button, a {
 
 .feature-body-wrap {
   display: block;
-  padding-inline-start: 34px;
+  padding-inline-start: 38px;
   margin-top: 4px;
 }
 
@@ -914,15 +1007,17 @@ button, a {
   height: 100%;
   object-fit: contain;
   opacity: 0;
-  transform: translateY(10px) scale(0.985);
-  transition-property: opacity, transform;
-  transition-duration: 280ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  filter: blur(2px);
+  transform: translateY(8px) scale(0.985);
+  transition-property: opacity, transform, filter;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-out);
   pointer-events: none;
 }
 
 .phone-shot.is-active {
   opacity: 1;
+  filter: blur(0);
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }
@@ -1177,15 +1272,11 @@ button, a {
 
 /* SOBRE NOSOTROS */
 .about-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(26px, 3.8vw, 40px);
+  padding: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(24px, 4vw, 48px);
   align-items: start;
-  box-shadow: var(--shadow-soft);
 }
 
 .about-copy h2 {
@@ -1241,10 +1332,8 @@ button, a {
 }
 
 .cta-banner {
-  background: linear-gradient(135deg, #036C28 0%, #04802E 58%, #059B39 100%);
-  color: #FFFFFF;
-  border-radius: 26px;
-  padding: clamp(28px, 4.5vw, 48px);
+  border-top: 1px solid var(--border);
+  padding: clamp(32px, 5vw, 52px) 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1253,14 +1342,14 @@ button, a {
 }
 
 .cta-copy h2 {
-  color: #FFFFFF;
+  color: var(--ink);
   margin: 0 0 10px;
   max-width: 22ch;
 }
 
 .cta-copy p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--ink-secondary);
   max-width: 50ch;
   font-size: 1rem;
 }
@@ -1274,7 +1363,7 @@ button, a {
 
 .cta-meta {
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink-muted);
   font-weight: 600;
 }
 
@@ -1644,9 +1733,23 @@ button, a {
   html {
     scroll-behavior: auto;
   }
+  .hero-edition,
+  .hero-copy h1,
+  .hero-lead,
+  .hero-actions,
+  .hero-facts,
+  .hero-visual {
+    animation: heroFade 200ms ease both;
+    animation-delay: 0ms;
+  }
   .phone-shot {
     transform: none;
+    filter: none;
     transition-duration: 140ms;
+  }
+  .mobile-menu {
+    transition-duration: 140ms;
+    transform: none;
   }
   .feature-body-wrap {
     transition: none;

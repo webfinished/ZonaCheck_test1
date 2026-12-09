@@ -118,11 +118,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-edition">Balance actualizado · Edición 2025-2026</p>
           <h1 id="hero-title">España, medida con datos oficiales.</h1>
           <p class="hero-lead">
             Seguridad, vivienda, población y servicios de cada comunidad, provincia y municipio en una sola app. Gratis y sin anuncios.
           </p>
+          <p class="hero-edition">Balance actualizado · Edición 2025-2026</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg btn-with-icon" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
@@ -242,12 +242,7 @@
 
           <div class="teaser-stats" aria-label="Resumen oficial de evolución de España en 5 años">
             <div class="stat-tile is-seguridad">
-              <div class="stat-top">
-                <span class="stat-label">Seguridad (2020–2025)</span>
-                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 14 15 5M9 5h6v6"></path>
-                </svg>
-              </div>
+              <span class="stat-label">Seguridad (2020–2025)</span>
               <strong class="stat-value is-red">+35,2 %</strong>
               <span class="stat-sub">De 37,2 a 50,3 delitos / 1.000 hab.</span>
               <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de seguridad de 2020 a 2025: +35,2 por ciento">
@@ -266,12 +261,7 @@
             </div>
 
             <div class="stat-tile is-vivienda">
-              <div class="stat-top">
-                <span class="stat-label">Compra vivienda (2021–2026)</span>
-                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 14 15 5M9 5h6v6"></path>
-                </svg>
-              </div>
+              <span class="stat-label">Compra vivienda (2021–2026)</span>
               <strong class="stat-value is-amber">+42,8 %</strong>
               <span class="stat-sub">De 1.649 a 2.355 €/m² (MIVAU)</span>
               <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de precio de compra de 2021 a 2026: +42,8 por ciento">
@@ -290,12 +280,7 @@
             </div>
 
             <div class="stat-tile is-poblacion">
-              <div class="stat-top">
-                <span class="stat-label">Población (2020–2025)</span>
-                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 14 15 5M9 5h6v6"></path>
-                </svg>
-              </div>
+              <span class="stat-label">Población (2020–2025)</span>
               <strong class="stat-value is-blue">+3,5 %</strong>
               <span class="stat-sub">De 47,45&nbsp;M a 49,12&nbsp;M hab. (INE)</span>
               <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de población de 2020 a 2025: +3,5 por ciento">
@@ -314,12 +299,7 @@
             </div>
 
             <div class="stat-tile is-vivienda">
-              <div class="stat-top">
-                <span class="stat-label">Alquiler medio (2019–2024)</span>
-                <svg class="stat-trend" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 14 15 5M9 5h6v6"></path>
-                </svg>
-              </div>
+              <span class="stat-label">Alquiler medio (2019–2024)</span>
               <strong class="stat-value is-amber">+20,4 %</strong>
               <span class="stat-sub">De 518 a 624 €/mes (SERPAVI)</span>
               <svg class="stat-chart" viewBox="0 0 220 62" role="img" aria-label="Evolución anual de alquiler medio de 2019 a 2024: +20,4 por ciento">
@@ -353,7 +333,12 @@
           <div class="feature-list" role="tablist" aria-label="Pantallas principales de ZonaCheck" aria-orientation="vertical">
             <button type="button" id="tab-ficha" class="feature-item is-active" role="tab" aria-selected="true" aria-controls="showcasePanel" tabindex="0" data-screen="ficha">
               <span class="feature-head">
-                <span class="feature-index" aria-hidden="true">1</span>
+                <span class="feature-index" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
                 <span class="feature-title">Ficha territorial en un toque</span>
               </span>
               <span class="feature-body-wrap">
@@ -363,7 +348,11 @@
 
             <button type="button" id="tab-rankings" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="rankings">
               <span class="feature-head">
-                <span class="feature-index" aria-hidden="true">2</span>
+                <span class="feature-index" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 20V10M12 20V4M6 20v-6"></path>
+                  </svg>
+                </span>
                 <span class="feature-title">Ránkings ordenables por indicador</span>
               </span>
               <span class="feature-body-wrap">
@@ -373,7 +362,12 @@
 
             <button type="button" id="tab-comparar" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="comparar">
               <span class="feature-head">
-                <span class="feature-index" aria-hidden="true">3</span>
+                <span class="feature-index" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="7" height="16" x="3" y="4" rx="1.5"></rect>
+                    <rect width="7" height="16" x="14" y="4" rx="1.5"></rect>
+                  </svg>
+                </span>
                 <span class="feature-title">Comparador cara a cara</span>
               </span>
               <span class="feature-body-wrap">
@@ -383,7 +377,12 @@
 
             <button type="button" id="tab-evolucion" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="evolucion">
               <span class="feature-head">
-                <span class="feature-index" aria-hidden="true">4</span>
+                <span class="feature-index" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </span>
                 <span class="feature-title">Evolución histórica a 1, 2, 5 y 10 años</span>
               </span>
               <span class="feature-body-wrap">
@@ -393,7 +392,11 @@
 
             <button type="button" id="tab-favoritos" class="feature-item" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-screen="favoritos">
               <span class="feature-head">
-                <span class="feature-index" aria-hidden="true">5</span>
+                <span class="feature-index" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                  </svg>
+                </span>
                 <span class="feature-title">Guarda tus territorios favoritos</span>
               </span>
               <span class="feature-body-wrap">
@@ -655,12 +658,9 @@
             </p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-contrast btn-lg btn-with-icon" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
-              <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path fill="#4285F4" d="M3.55 2.38A1.15 1.15 0 0 0 3.2 3.2v17.6c0 .33.13.62.35.82l9.72-9.62L3.55 2.38z"></path>
-                <path fill="#34A853" d="M4.27 1.68l9.66 9.65 2.75-2.75-11.24-6.48c-.44-.25-.86-.42-1.17-.42z"></path>
-                <path fill="#FBBC04" d="M17.38 8.99l-2.97 2.97 2.97 2.97 3.16-1.82c.78-.45.78-1.85 0-2.3l-3.16-1.82z"></path>
-                <path fill="#EA4335" d="M13.93 12.62l-9.66 9.65c.31 0 .73-.17 1.17-.42l11.24-6.48-2.75-2.75z"></path>
+            <a class="btn btn-primary btn-lg btn-with-icon" href="https://play.google.com/store/apps/details?id=es.zonacheck.app" target="_blank" rel="noopener noreferrer">
+              <svg class="play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M3.55 2.38A1.15 1.15 0 0 0 3.2 3.2v17.6c0 .33.13.62.35.82l9.72-9.62L3.55 2.38zm.72-.7l9.66 9.65 2.75-2.75-11.24-6.48c-.44-.25-.86-.42-1.17-.42zm13.11 7.31l-2.97 2.97 2.97 2.97 3.16-1.82c.78-.45.78-1.85 0-2.3l-3.16-1.82zm-3.45 3.63l-9.66 9.65c.31 0 .73-.17 1.17-.42l11.24-6.48-2.75-2.75z"></path>
               </svg>
               <span>Descargar para Android</span>
             </a>
