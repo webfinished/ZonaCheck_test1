@@ -578,16 +578,8 @@ button, a {
   min-width: 0;
 }
 
-.hero-edition {
-  margin: 0 0 28px;
-  font-size: 0.84375rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  letter-spacing: -0.01em;
-}
-
 .hero-copy h1 {
-  margin: 0 0 34px;
+  margin: 0 0 22px;
   font-size: clamp(2.4rem, 4.7vw, 3.75rem);
   font-weight: 800;
   line-height: 1.03;
@@ -597,53 +589,56 @@ button, a {
   text-wrap: balance;
 }
 
-.hero-flag-word {
-  display: inline-block;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-  background: linear-gradient(
-    180deg,
-    #C60B1E 0%,
-    #C60B1E 45%,
-    #E8AD00 45%,
-    #E8AD00 69%,
-    #C60B1E 69%,
-    #C60B1E 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 0.6px rgba(15, 23, 42, 0.14);
+.hero-accent {
+  color: var(--brand-solid);
 }
 
-[data-theme="dark"] .hero-flag-word {
-  background: linear-gradient(
-    180deg,
-    #E11D2E 0%,
-    #E11D2E 45%,
-    #FFC400 45%,
-    #FFC400 69%,
-    #E11D2E 69%,
-    #E11D2E 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 0;
+[data-theme="dark"] .hero-accent {
+  color: var(--brand);
 }
 
 .hero-lead {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   font-size: clamp(1rem, 1.35vw, 1.125rem);
-  line-height: 1.58;
+  line-height: 1.54;
   color: var(--ink-secondary);
-  max-width: 44ch;
+  max-width: 40ch;
   text-wrap: pretty;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.hero-edition-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.edition-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.hero-secondary-cta {
+  flex-basis: auto;
 }
 
 .hero-facts {
@@ -876,10 +871,6 @@ button, a {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-}
-
-.js-animate .hero-edition {
-  animation: heroFade 320ms var(--ease-out) 65ms both;
 }
 
 .js-animate .hero-copy h1 {
@@ -1941,7 +1932,6 @@ button, a {
 }
 
 @media (max-width: 760px) {
-  .js-animate .hero-edition,
   .js-animate .hero-copy h1,
   .js-animate .hero-lead,
   .js-animate .hero-actions,
@@ -1950,10 +1940,10 @@ button, a {
     animation: none;
   }
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
   .header-inner {
-    height: 60px;
+    height: 56px;
   }
   .main-nav,
   .header-cta {
@@ -1963,37 +1953,56 @@ button, a {
     display: inline-flex;
   }
   .hero {
-    padding: 20px 0 40px;
+    padding: 12px 0 32px;
   }
-  .hero-edition {
-    font-size: 0.78125rem;
-    margin-bottom: 8px;
+  .hero-grid {
+    gap: 14px;
   }
   .hero-copy h1 {
-    font-size: clamp(1.85rem, 7.6vw, 2.25rem);
-    margin-bottom: 10px;
-    max-width: 15ch;
+    font-size: clamp(1.65rem, 6.8vw, 2.05rem);
+    margin-bottom: 6px;
+    max-width: 16ch;
   }
   .hero-lead {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    margin-bottom: 18px;
-    max-width: 34ch;
+    font-size: 0.84375rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    max-width: 42ch;
   }
   .hero-actions {
     width: 100%;
-    max-width: 320px;
-    gap: 10px;
+    justify-content: center;
+    gap: 6px;
   }
   .hero-actions .btn-primary {
-    width: 100%;
-    min-height: 46px;
+    min-height: 40px;
+    padding: 0 11px 0 8px;
+    font-size: 0.8125rem;
+    gap: 6px;
+  }
+  .hero-actions .btn-primary .play-icon {
+    width: 14px;
+    height: 14px;
+    padding: 3px;
+  }
+  .hero-edition-tag {
+    padding: 4px 8px;
+    font-size: 0.6875rem;
+    gap: 5px;
+  }
+  .hero-edition-tag .edition-years {
+    display: none;
   }
   .hero-secondary-cta {
     display: none;
   }
   .hero-visual {
-    padding: 4px 0 0;
+    padding: 2px 0 0;
+  }
+  .hero-map-stage {
+    width: calc(100% + 12px);
+    max-width: none;
+    margin-inline: -6px;
   }
   .hero-phone {
     width: min(246px, 72vw);
@@ -2055,7 +2064,6 @@ button, a {
   html {
     scroll-behavior: auto;
   }
-  .hero-edition,
   .hero-copy h1,
   .hero-lead,
   .hero-actions,
