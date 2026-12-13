@@ -108,6 +108,7 @@
 
   const labels = {
     ficha: "Ficha territorial",
+    sucesos: "Sucesos y alertas",
     rankings: "Ránkings",
     comparar: "Comparador",
     evolucion: "Evolución",

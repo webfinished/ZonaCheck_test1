@@ -1701,7 +1701,40 @@ button, a {
 .footer-brand {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+@media (hover: hover) {
+  .footer-social-link:hover {
+    color: var(--brand-deep);
+    border-color: var(--brand);
+    background: var(--surface);
+    transform: translateY(-1px);
+  }
+}
+
+.footer-social-link:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 .footer-columns {
@@ -1812,6 +1845,22 @@ button, a {
 }
 
 .legal-card p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-card ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.legal-card li {
+  margin-bottom: 6px;
+}
+
+.legal-card li:last-child {
   margin-bottom: 0;
 }
 
