@@ -63,7 +63,7 @@
       if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -132,9 +132,10 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">España, medida con <span class="hero-accent">datos oficiales</span>.</h1>
+          <h1 id="hero-title">España, medida con <span class="hero-accent">datos oficiales</span></h1>
           <p class="hero-lead">
-            Seguridad, vivienda, población y servicios de tu zona, gratis y sin anuncios.
+            <span class="hero-lead-line">Seguridad, vivienda, población y servicios de tu zona,</span>
+            <span class="hero-lead-line">gratis, sencillo y sin anuncios.</span>
           </p>
 
           <div class="hero-actions">
@@ -147,20 +148,18 @@
               </svg>
               <span>Descargar en Google Play</span>
             </a>
-            <span class="hero-edition-tag" aria-label="Balance actualizado, edición 2025 a 2026">
-              <span class="edition-dot" aria-hidden="true"></span>
-              <span>Balance actualizado</span>
-              <span class="edition-years">&middot; 2025–2026</span>
-            </span>
             <a class="btn btn-secondary btn-lg hero-secondary-cta" href="#aplicacion">
               Ver cómo es la app
             </a>
           </div>
+          <p class="hero-edition-note">
+            <span>Balance actualizado &middot; 2025–2026</span>
+          </p>
         </div>
 
         <div class="hero-visual">
           <div class="hero-map-stage" id="heroMapStage">
-            <svg id="heroMapSvg" class="hero-map-svg" viewBox="0 0 1000 760" role="img" aria-label="Mapa interactivo de España por provincias coloreado según la nota oficial de seguridad">
+            <svg id="heroMapSvg" class="hero-map-svg" viewBox="0 0 1000 760" role="img" aria-label="Mapa interactivo de España por provincias coloreado según la nota interna de seguridad de ZonaCheck">
               <rect x="4" y="592" width="258" height="148" rx="10" fill="none" class="canarias-frame" />
               <text x="14" y="610" class="canarias-label">Canarias</text>
               <g id="mapProvincesLayer"></g>
@@ -173,7 +172,16 @@
               <span class="map-card-sep" aria-hidden="true">&middot;</span>
               <span class="map-card-price" id="mapCardPrice">Seguridad</span>
             </div>
-            <p class="map-hint">Muestra de nota de seguridad por provincias · Pasa el dedo o el cursor</p>
+            <p class="map-hint">
+              Muestra de nota de seguridad por provincias ·
+              <span class="map-hint-touch">
+                <span>Pasa el dedo o el cursor</span>
+                <svg class="map-hint-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path class="map-hint-ripple" d="M6.9 5.8a4.3 4.3 0 0 1 8.2 0" />
+                  <path d="M9.3 15.2V7.2a1.7 1.7 0 0 1 3.4 0v4.6l4.1.7a2.1 2.1 0 0 1 1.7 2.4l-.6 3.5a3.4 3.4 0 0 1-3.3 2.8h-3.4a3 3 0 0 1-2.3-1.1l-2.7-3.4a1.5 1.5 0 0 1 2.2-2z" />
+                </svg>
+              </span>
+            </p>
           </div>
         </div>
 
@@ -394,7 +402,7 @@
                 <span class="feature-title">Ránkings ordenables por indicador</span>
               </span>
               <span class="feature-body-wrap">
-                <span class="feature-body">Ordena territorios de mayor a menor o al revés y contrástalos siempre frente a la media oficial de España.</span>
+                <span class="feature-body">Ordena territorios de mayor a menor o al revés y contrástalos siempre frente a la media nacional de España.</span>
               </span>
             </button>
 
@@ -480,7 +488,7 @@
           <div>
             <h2 id="sources-title">Metodología abierta y fuentes públicas contrastables</h2>
             <p class="section-desc">
-              ZonaCheck no elabora encuestas ni estimaciones propias. Estructura estadísticas públicas oficiales sobre una escala lineal transparente de 1,0 a 10,0 para que cualquier territorio sea comparable bajo las mismas reglas.
+              Lo oficial son los datos estadísticos procedentes de fuentes públicas contrastables (que pueden fallar o quedar desactualizados en algún momento). Ni la nota media ni las notas de cada territorio (1,0 a 10,0) son oficiales: se calculan con una metodología interna de ZonaCheck para compararlos bajo las mismas reglas.
             </p>
           </div>
         </div>
@@ -572,7 +580,7 @@
           <div class="method-panel">
             <h3>Cómo se calculan las notas</h3>
             <p class="method-intro">
-              La nota global de comunidades y provincias promedia a partes iguales Seguridad, Vivienda y Servicios. Cada indicador aplica anclajes lineales idénticos en todo el país.
+              Ni la nota media ni las notas de los territorios son oficiales: se obtienen mediante una metodología interna de ZonaCheck que promedia Seguridad, Vivienda y Servicios aplicando anclajes lineales idénticos en todo el país.
             </p>
             <div class="table-wrap">
               <table class="method-table">
@@ -655,6 +663,9 @@
                 <span>Escala lineal ZonaCheck</span>
                 <span>10,0 · Máxima valoración</span>
               </div>
+              <p class="method-disclaimer">
+                Lo oficial son las cifras estadísticas base publicadas por cada organismo, aunque pueden fallar o quedar desactualizadas en algún momento.
+              </p>
             </div>
           </div>
         </div>
@@ -716,7 +727,7 @@
               ZonaCheck es una aplicación privada e independiente creada por un desarrollador particular con un objetivo sencillo: reunir en una sola herramienta clara y gratuita los datos territoriales públicos que ya existen dispersos en distintos portales del Estado.
             </p>
             <p>
-              Este proyecto no representa, no está afiliado, no está patrocinado ni cuenta con autorización del Gobierno de España, de sus ministerios ni de ninguna administración pública, partido político o empresa inmobiliaria. Todas las cifras proceden de portales oficiales abiertos.
+              Este proyecto no representa, no está afiliado, no está patrocinado ni cuenta con autorización del Gobierno de España, de sus ministerios ni de ninguna administración pública, partido político o empresa inmobiliaria. Lo oficial son únicamente los datos de origen (que pueden fallar o desactualizarse puntualmente); la nota media y las notas territoriales se calculan con una metodología interna de ZonaCheck y no son oficiales.
             </p>
           </div>
 
